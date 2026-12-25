@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova Assistant</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#0b0818">
+<style>
+:root{--bg:#0b0818;--panel:#1b1630;--line:#3a3260;--ink:#f4f1ff;--dim:#b9b2d6;--accent:#a78bfa;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.25rem 1rem 6rem;overflow-wrap:anywhere}
+h1{margin:.2rem 0 .8rem}p,small{color:var(--dim)}
+.orb{width:150px;height:150px;border-radius:50%;margin:1rem auto;background:radial-gradient(circle at 35% 30%,#f0abfc,#7c3aed 28%,#1e1b4b 58%,#05030d 75%);box-shadow:0 0 50px #7c3aed}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:.7rem 0;white-space:pre-wrap}
+input,textarea{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.8rem;font:inherit;margin:.3rem 0}
+button{background:var(--accent);color:#130f22;border:0;border-radius:24px;padding:.7rem 1.2rem;font:700 .95rem system-ui;cursor:pointer;margin:.3rem .3rem 0 0}
+button:disabled{opacity:.5}:focus-visible{outline:2px solid #fff}
+label{display:flex;gap:.7rem;align-items:center}label input{width:1.2rem;height:1.2rem;margin:0;flex:none;accent-color:var(--accent)}label span{flex:1}
+progress{width:100%;accent-color:var(--accent)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--panel);border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom,0px)}
+nav button{flex:1;max-width:7rem;background:none;color:var(--dim);margin:0;padding:.9rem .2rem;border-radius:0;font-size:.85rem}
+nav button[aria-current]{color:var(--accent);box-shadow:inset 0 3px var(--accent)}
+.ring{width:150px;height:150px;border-radius:50%;margin:.5rem auto;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--v,0%),var(--line) 0)}
+.ring b{width:118px;height:118px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:2rem}
+.hero{display:block;width:96px;height:96px;margin:.5rem auto;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px #7c3aed)}
+nav svg{display:block;width:22px;height:22px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meter{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:.7rem 0}.meter i{display:block;height:100%;width:0;transition:width .6s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M30%2020l5%2012%2013%201-10%208%203%2013-11-7-11%207%203-13-10-8%2013-1z%27/%3E%3Cpath%20d%3D%27M150%2045c-8-14-30-3-18%2012l18%2016%2018-16c12-15-10-26-18-12z%27/%3E%3Ccircle%20cx%3D%27205%27%20cy%3D%27130%27%20r%3D%2714%27/%3E%3Cellipse%20cx%3D%27205%27%20cy%3D%27130%27%20rx%3D%2728%27%20ry%3D%278%27%20transform%3D%27rotate%28-20%20205%20130%29%27/%3E%3Cpath%20d%3D%27M25%20125q10-14%2020%200t20%200%2020%200%27/%3E%3Cpath%20d%3D%27M105%20135c2-20%2030-20%2030%200%200%2010-8%2012-8%2020h-14c0-8-8-10-8-20zM114%20163h12%27/%3E%3Cpath%20d%3D%27M40%20190l30-12-10%2030-5-13zM160%20200v22M149%20211h22M215%2025v14M208%2032h14%27/%3E%3C/svg%3E"),radial-gradient(circle at 10% 15%,#7c3aed88,transparent 40%),radial-gradient(circle at 95% 45%,#db277766,transparent 40%),radial-gradient(circle at 25% 90%,#2563eb66,transparent 45%),var(--bg)}
+body{background:transparent}html{background:var(--bg)}
+.panel,input,textarea,nav{background:#ffffff12;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.panel{box-shadow:0 10px 30px #0006,inset 0 1px 0 #ffffff26}
+nav{background:#1b163099;border-width:1px 0 0}
+input::placeholder,textarea::placeholder{color:#c9c3e6}
+section>button,#add{background:linear-gradient(135deg,#c4b5fd,#f0abfc);box-shadow:0 6px 20px #7c3aed66}
+nav{top:0;right:auto;width:230px;flex-direction:column;justify-content:flex-start;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 1rem) .7rem 1rem;background:#1b1630cc;border:0;border-right:1px solid #ffffff2e;overflow-y:auto;z-index:5;transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility .25s}
+nav.open{transform:none;visibility:visible}
+nav button{flex:none;max-width:none;display:flex;gap:.7rem;align-items:center;text-align:left;border-radius:12px;padding:.8rem;font-size:1rem;color:#d8d2f0}
+nav svg{margin:0}
+nav button[aria-current]{color:#130f22;background:#a78bfa;box-shadow:none}
+.me{display:flex;gap:.7rem;align-items:center;padding:.3rem .5rem 1rem;border-bottom:1px solid #ffffff2e;margin-bottom:.5rem;color:#fff}
+.av{width:46px;height:46px;border-radius:50%;background:#c4b5fd;color:#1a1230;display:grid;place-items:center;font:700 1.3rem system-ui;flex:none}
+#menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + .6rem);left:.6rem;z-index:6;background:#a78bfa;color:#130f22}
+main{padding-top:4rem}
+details.panel summary{cursor:pointer;font-weight:700}
+@media(min-width:800px){nav{transform:none;visibility:visible}#menu{display:none}main{margin-left:max(230px,calc(50% - 17rem + 115px));max-width:min(34rem,calc(100% - 230px));padding-top:1.5rem}}
+.av{object-fit:cover;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}#bigav{width:96px;height:96px;font-size:2.2rem;margin:0 auto .6rem}
+.pick{display:block;text-align:center;border:2px dashed #a78bfa;border-radius:18px;padding:1.1rem;margin:.6rem 0;cursor:pointer;background:#ffffff0d}
+.pick:focus-within{outline:2px solid #fff}.pick input{position:absolute;opacity:0;width:1px}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.6rem}#gallery figure{margin:0}#gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid #ffffff2e}
+.price{font-size:2rem;font-weight:800;color:#f0abfc;display:block}.plan.sel{border:2px solid #f0abfc}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+<div class="orb" aria-hidden="true"></div>
+<h1 id="hello">Welcome to Nova</h1>
+<div class="ring" id="ring" aria-hidden="true"><b id="pct">0%</b></div><p id="count"></p><progress id="bar" max="1" value="0" aria-label="Tasks done"></progress>
+<input id="task" maxlength="100" placeholder="New task, e.g. Meeting at 3 PM" aria-label="New task"><button id="add">Add task</button>
+<div id="tasks"></div>
+</section>
+<section id="chat" hidden><div class="orb" aria-hidden="true"></div><h1>Ask Nova</h1><textarea rows="4" maxlength="2000" aria-label="Question" placeholder="How can I help you today?"></textarea><button data-run="chat">Send</button><div class="panel" role="status">Your answer appears here.</div></section>
+<section id="scam" hidden><svg class="hero" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><h1>Scam check</h1><p>Remove passwords, codes and card numbers first.</p><textarea rows="6" maxlength="6000" aria-label="Suspicious message" placeholder="Paste the suspicious message"></textarea><button data-run="scam">Check message</button><div class="meter" aria-hidden="true"><i id="risk"></i></div><div class="panel" role="status">The result appears here. AI can be wrong.</div></section>
+<section id="safe" hidden><svg class="hero" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg><h1>Password tools</h1><p>Tested on your device. Not sent or saved.</p><input type="password" id="pw" autocomplete="off" aria-label="Password" placeholder="Type a sample password"><progress id="str" max="3" value="0" aria-label="Strength"></progress><p id="rating"></p><button id="make">Generate strong one</button></section>
+<section id="history" hidden><h1>History</h1><p>Your last 30 chats and checks, saved in this browser only.</p><div id="past"></div><button id="wipe">Delete history</button></section>
+<section id="profile" hidden><h1>Your profile</h1><div class="av" id="bigav" aria-hidden="true">N</div><label class="pick">Upload profile photo<input type="file" id="dp" accept="image/*"></label><input id="name" maxlength="30" placeholder="Your name" aria-label="Your name"><textarea id="goal" rows="3" maxlength="200" placeholder="About you or your goal" aria-label="About you"></textarea><div class="panel" id="stats"></div></section>
+<section id="photos" hidden><h1>My photos</h1><label class="pick">📷 Tap to upload photos<input type="file" id="up" accept="image/*" multiple></label><p id="note" role="status">Up to 12, saved in this browser only.</p><div id="gallery"></div></section>
+<section id="plans" hidden><h1>Fee plans</h1><p>Sample prices. No payment is taken.</p><div class="panel plan"><h2>Free</h2><span class="price">Rs 0</span>Planner, password tools and photos<br><button data-plan="Free">Choose Free</button></div><div class="panel plan"><h2>Plus</h2><span class="price">Rs 499 / month</span>Everything in Free, plus more AI chats<br><button data-plan="Plus">Choose Plus</button></div><div class="panel plan"><h2>Pro</h2><span class="price">Rs 999 / month</span>Everything in Plus, plus priority support<br><button data-plan="Pro">Choose Pro</button></div></section>
+</main>
+<button id="menu" aria-expanded="false">☰ Menu</button>
+<nav></nav>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ICONS={home:"M3 11l9-8 9 8v10H3z",chat:"M4 4h16v12H9l-5 4z",scam:"M12 3l9 17H3zM12 10v4M12 17v.5",history:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2",profile:"M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-5 15-5 16 0",photos:"M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5",plans:"M3 6h18v12H3zM3 10h18M7 15h4",safe:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"};
+[["home","Home"],["chat","Chat"],["scam","Scam"],["safe","Security"],["photos","Photos"],["plans","Plans"],["history","History"],["profile","Profile"]].forEach(([id,t],i)=>{
+  const b=document.createElement("button");b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICONS[id]+'"/></svg>';b.append(t);if(!i)b.setAttribute("aria-current","page");
+  b.onclick=()=>{document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id);document.querySelectorAll("nav button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","page");scrollTo(0,0);if(id==="history")showPast();if(id==="profile")stats();shut()};
+  document.querySelector("nav").append(b);
+});
+document.querySelector("nav").insertAdjacentHTML("afterbegin",'<div class="me"><span class="av" id="av">N</span><strong id="who">Guest</strong></div>');
+let past=load("history",[]);if(!Array.isArray(past))past=[];
+function shut(){document.querySelector("nav").classList.remove("open");$("menu").setAttribute("aria-expanded","false")}
+$("menu").onclick=()=>$("menu").setAttribute("aria-expanded",document.querySelector("nav").classList.toggle("open"));
+document.onkeydown=e=>{if(e.key==="Escape")shut()};
+document.querySelector("main").onclick=shut;
+function showPast(){
+  $("past").textContent="";$("wipe").hidden=!past.length;
+  if(!past.length)$("past").textContent="Nothing yet. Try Chat or Scam check.";
+  past.forEach(h=>{const d=document.createElement("details"),t=document.createElement("summary"),a=document.createElement("div");d.className="panel";t.textContent=h.type+": "+h.q.slice(0,60);a.textContent=h.q+"\n\n"+h.a;d.append(t,a);$("past").append(d)});
+}
+$("wipe").onclick=()=>{past=[];keep("history",past);showPast()};
+function stats(){$("stats").textContent="Tasks done: "+tasks.filter(t=>t.done).length+" of "+tasks.length+"\nChats: "+past.filter(h=>h.type==="Chat").length+"\nScam checks: "+past.filter(h=>h.type==="Scam check").length}
+$("goal").value=load("goal","");$("goal").oninput=()=>keep("goal",$("goal").value);
+const hello=()=>$("hello").textContent=$("name").value.trim()?"Hello, "+$("name").value.trim():"Welcome to Nova";
+const face=()=>{const n=$("name").value.trim();$("who").textContent=n||"Guest";["av","bigav"].forEach(i=>{const a=$(i),src=load("dp","");a.textContent=(n[0]||"N").toUpperCase();if(src){const m=new Image();m.src=src;m.alt="";a.replaceChildren(m)}})};
+$("name").value=load("name","");hello();face();
+$("name").oninput=()=>{keep("name",$("name").value);hello();face()};
+let tasks=load("tasks",[]);if(!Array.isArray(tasks))tasks=[];
+function draw(){
+  $("tasks").textContent="";
+  tasks.forEach((t,i)=>{
+    const d=document.createElement("div");d.className="panel";
+    const l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span"),x=document.createElement("button");
+    c.type="checkbox";c.checked=t.done;s.textContent=t.text;x.textContent="Delete";
+    c.onchange=()=>{t.done=c.checked;draw()};x.onclick=e=>{e.preventDefault();tasks.splice(i,1);draw()};
+    l.append(c,s,x);d.append(l);$("tasks").append(d);
+  });
+  const n=tasks.filter(t=>t.done).length;
+  $("count").textContent=tasks.length?n+" of "+tasks.length+" tasks done":"No tasks yet. Add your first one.";
+  $("bar").value=tasks.length?n/tasks.length:0;const pc=Math.round($("bar").value*100);$("pct").textContent=pc+"%";$("ring").style.setProperty("--v",pc+"%");keep("tasks",tasks);
+}
+$("add").onclick=()=>{const v=$("task").value.trim();if(v){tasks.push({text:v,done:false});$("task").value="";draw()}};
+$("task").onkeydown=e=>{if(e.key==="Enter")$("add").click()};
+draw();
+function shrink(file,max){return new Promise((ok,no)=>{const m=new Image(),u=URL.createObjectURL(file);m.onload=()=>{const k=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*k;c.height=m.height*k;c.getContext("2d").drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8))};m.onerror=no;m.src=u})}
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let pics=load("pics",[]);if(!Array.isArray(pics))pics=[];
+function gallery(){
+  $("gallery").textContent="";
+  pics.forEach((src,i)=>{const g=document.createElement("figure"),m=new Image(),x=document.createElement("button");m.src=src;m.alt="Your photo "+(i+1);x.textContent="Remove";x.onclick=()=>{pics.splice(i,1);put("pics",pics);gallery()};g.append(m,x);$("gallery").append(g)});
+}
+$("up").onchange=async e=>{
+  let msg="Saved in this browser.";
+  for(const f of [...e.target.files]){
+    if(pics.length>=12){msg="Limit is 12 photos.";break}
+    try{const p=await shrink(f,800);if(!put("pics",[...pics,p])){msg="Storage is full. Remove a photo.";break}pics.push(p)}catch(x){msg="One file couldn’t be opened."}
+  }
+  $("note").textContent=msg;e.target.value="";gallery();
+};
+$("dp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(!put("dp",await shrink(f,256)))alertNote()}catch(x){alertNote()}e.target.value="";face()};
+function alertNote(){$("stats").textContent="That photo couldn’t be saved."}
+function mark(){const c=load("plan","Free");document.querySelectorAll("[data-plan]").forEach(b=>{const on=b.dataset.plan===c;b.closest(".plan").classList.toggle("sel",on);b.textContent=on?"Selected":"Choose "+b.dataset.plan})}
+document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{keep("plan",b.dataset.plan);mark()});
+gallery();mark();
+function rate(){
+  const p=$("pw").value,weak=p.length<10||/password|123456|qwerty/i.test(p),n=!p?0:weak?1:p.length<16?2:3;
+  $("str").value=n;$("rating").textContent=["","Weak","Fair: make it longer","Strong. Use it for one account only."][n];
+}
+$("pw").oninput=rate;
+$("make").onclick=()=>{
+  const set="abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?";
+  const limit=Math.floor(4294967296/set.length)*set.length,n=new Uint32Array(1);let out="";
+  while(out.length<18){crypto.getRandomValues(n);if(n[0]<limit)out+=set[n[0]%set.length]}
+  $("pw").value=out;$("pw").type="text";rate();
+};
+document.querySelectorAll("[data-run]").forEach(b=>b.onclick=async()=>{
+  const s=b.closest("section"),q=s.querySelector("textarea").value.trim(),out=s.querySelector(".panel");
+  if(!q){out.textContent="Type something first.";return}
+  b.disabled=true;out.textContent="Thinking…";const scam=b.dataset.run==="scam";if(scam)$("risk").style.width="0";
+  try{
+    const res=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:b.dataset.run,text:q})});
+    if(!res.ok)throw new Error("server");
+    const r=await res.json();
+    const L={Low:["25%","#4ade80"],Medium:["60%","#fbbf24"],High:["100%","#f87171"]}[r.risk];
+    if(scam&&L){$("risk").style.width=L[0];$("risk").style.background=L[1]}
+    out.textContent=(scam&&L?r.risk+" risk\n":"")+String(r.answer);
+    past=[{type:scam?"Scam check":"Chat",q,a:out.textContent},...past].slice(0,30);keep("history",past);
+  }catch(e){out.textContent="That didn’t work. Wait a moment and try again."}
+  finally{b.disabled=false}
+});
+</script>
+</body>
+</html>
